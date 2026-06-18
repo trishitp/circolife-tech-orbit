@@ -1,0 +1,158 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinrev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes pulseHalo {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes nebuladrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes galaxySpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes galaxyPulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.06);
+  }
+}
+
+@keyframes milkyWayDrift {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: rotate(-18deg) translateY(0);
+  }
+  50% {
+    opacity: 0.9;
+    transform: rotate(-17deg) translateY(-12px);
+  }
+}
+
+@keyframes starDriftSlow {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-20px, -10px, 0);
+  }
+}
+
+@keyframes starDriftMid {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-35px, -18px, 0);
+  }
+}
+
+@keyframes starDriftFast {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-55px, -28px, 0);
+  }
+}
+
+.space-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-spin],
+  .space-star-canvas,
+  .space-milky-way,
+  .space-spiral,
+  .space-noise {
+    animation: none !important;
+  }
+}
+
+.orbit-node-btn:hover {
+  transform: scale(1.13);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+}
+
+.orbit-node-btn-lg:hover {
+  transform: scale(1.13);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+}
+
+.core-node-btn:hover {
+  transform: scale(1.05);
+}
+
+.panel-open-btn:hover {
+  background: #934289 !important;
+}
+
+.layer-card-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(161, 73, 150, 0.35) !important;
+}
